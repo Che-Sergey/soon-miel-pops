@@ -2,14 +2,30 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Скоро</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f4f4f6;color:#222;text-align:center;padding:24px}p{font-size:1.4rem;max-width:480px}</style>
+<title>Вопрос</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f4f4f6;color:#222;text-align:center;padding:24px}
+.box{max-width:480px}
+h1{font-size:1.6rem;margin:0 0 24px}
+button{font-size:1.2rem;padding:12px 32px;margin:6px;border:0;border-radius:12px;background:#ff6b8a;color:#fff;cursor:pointer}
+button.no{background:#8a8fa3}
+#msg{font-size:1.3rem;margin-top:12px}
+</style>
 </head><body>
-<p id="m">Придется немного потерпеть. Примерно до 25.12</p>
+<div class="box">
+<div id="q">
+<h1>А ты точно Настя?</h1>
+<button id="yes">Да</button>
+<button id="no" class="no">Нет</button>
+</div>
+<p id="msg"></p>
+</div>
 <script>
-var OPEN=new Date("2026-12-25T07:00:00+03:00").getTime();
-var URL="https://music.yandex.ru/album/35034361/track/107790606?ref_id=5365D909-7FA5-4DD7-B531-1611064694F6&utm_medium=copy_linkref_id=A89EF6E9-3167-4A49-B165-D6CB9EAAAF37&utm_medium=copy_link";
-function check(){if(Date.now()>=OPEN){location.replace(URL);}}
-check();setInterval(check,5000);
+var URL="https://music.yandex.ru/album/35034361/track/107790606?";
+document.getElementById("yes").onclick=function(){location.href=URL;};
+document.getElementById("no").onclick=function(){
+  document.getElementById("q").style.display="none";
+  document.getElementById("msg").textContent="Не грусти. Твой подарок где-то рядом.";
+};
 </script>
 </body></html>
